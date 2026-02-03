@@ -1,0 +1,737 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #fff5f7 0%, #ffe4e9 25%, #ffd6e0 50%, #ffe4e9 75%, #fff5f7 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    min-height: 100vh;
+    position: relative;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Background Hearts - Soft Glory Effect */
+.background-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.bg-heart {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    opacity: 0.08;
+    filter: blur(40px);
+    animation: floatHeart 20s ease-in-out infinite;
+}
+
+.bg-heart::before,
+.bg-heart::after {
+    content: '';
+    position: absolute;
+    width: 150px;
+    height: 240px;
+    background: #ff6b9d;
+    border-radius: 150px 150px 0 0;
+}
+
+.bg-heart::before {
+    left: 75px;
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+}
+
+.bg-heart::after {
+    left: 0;
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+}
+
+.heart1 {
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.heart2 {
+    top: 60%;
+    right: 15%;
+    animation-delay: 3s;
+    width: 400px;
+    height: 400px;
+}
+
+.heart3 {
+    bottom: 10%;
+    left: 20%;
+    animation-delay: 6s;
+    width: 250px;
+    height: 250px;
+}
+
+.heart4 {
+    top: 30%;
+    right: 25%;
+    animation-delay: 9s;
+    width: 350px;
+    height: 350px;
+}
+
+.heart5 {
+    top: 70%;
+    left: 50%;
+    animation-delay: 12s;
+}
+
+@keyframes floatHeart {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    25% {
+        transform: translate(30px, -30px) scale(1.1);
+    }
+    50% {
+        transform: translate(-20px, -60px) scale(0.9);
+    }
+    75% {
+        transform: translate(20px, -30px) scale(1.05);
+    }
+}
+
+/* Main Container */
+.container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Heart Opening Animation */
+.heart-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 400px;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.heart-left,
+.heart-right {
+    position: absolute;
+    width: 200px;
+    height: 350px;
+    background: linear-gradient(135deg, #ff1744 0%, #f50057 50%, #c51162 100%);
+    box-shadow: 0 0 60px rgba(255, 23, 68, 0.6),
+                inset 0 0 40px rgba(255, 255, 255, 0.2);
+    transition: all 2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.heart-left {
+    left: 0;
+    border-radius: 200px 200px 0 0;
+    transform-origin: bottom right;
+    clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%);
+}
+
+.heart-right {
+    right: 0;
+    border-radius: 200px 200px 0 0;
+    transform-origin: bottom left;
+    clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%);
+}
+
+.heart-container.open .heart-left {
+    transform: rotateY(-120deg);
+    opacity: 0;
+}
+
+.heart-container.open .heart-right {
+    transform: rotateY(120deg);
+    opacity: 0;
+}
+
+/* Primary Image */
+.primary-image-container {
+    position: relative;
+    opacity: 0;
+    transform: scale(0.3);
+    transition: all 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 999;
+    margin-bottom: 40px;
+}
+
+.primary-image-container.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.primary-image-container img {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 8px solid #fff;
+    box-shadow: 
+        0 0 30px rgba(255, 105, 180, 0.5),
+        0 0 60px rgba(255, 20, 147, 0.3),
+        0 10px 40px rgba(0, 0, 0, 0.2);
+    animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 
+            0 0 30px rgba(255, 105, 180, 0.5),
+            0 0 60px rgba(255, 20, 147, 0.3),
+            0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 
+            0 0 40px rgba(255, 105, 180, 0.7),
+            0 0 80px rgba(255, 20, 147, 0.5),
+            0 15px 50px rgba(0, 0, 0, 0.25);
+    }
+}
+
+.image-glow {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 105, 180, 0.3), transparent 70%);
+    animation: glowPulse 2s ease-in-out infinite;
+    z-index: -1;
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* Love Messages */
+.love-messages {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.love-messages.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.main-title {
+    font-size: 3.5rem;
+    color: #c51162;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    animation: titleFloat 3s ease-in-out infinite;
+    white-space: nowrap;
+}
+
+.title-emoji {
+    display: inline-block;
+    animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+@keyframes titleFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Read Messages Button */
+.read-messages-btn {
+    position: relative;
+    background: linear-gradient(135deg, #ff1744, #f50057, #c51162, #ff1744);
+    background-size: 300% 300%;
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 600;
+    padding: 18px 45px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 15px 0 40px;
+    box-shadow: 
+        0 8px 25px rgba(255, 23, 68, 0.4),
+        0 0 40px rgba(245, 0, 87, 0.3),
+        inset 0 2px 10px rgba(255, 255, 255, 0.3);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: buttonGlow 3s ease-in-out infinite, buttonFloat 2s ease-in-out infinite;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.read-messages-btn::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    animation: rotateGloryBtn 6s linear infinite;
+    z-index: -1;
+}
+
+.read-messages-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    animation: shimmerBtn 2.5s ease-in-out infinite;
+}
+
+@keyframes buttonGlow {
+    0%, 100% {
+        background-position: 0% 50%;
+        box-shadow: 
+            0 8px 25px rgba(255, 23, 68, 0.4),
+            0 0 40px rgba(245, 0, 87, 0.3),
+            inset 0 2px 10px rgba(255, 255, 255, 0.3);
+    }
+    50% {
+        background-position: 100% 50%;
+        box-shadow: 
+            0 12px 35px rgba(255, 23, 68, 0.6),
+            0 0 60px rgba(245, 0, 87, 0.5),
+            inset 0 2px 15px rgba(255, 255, 255, 0.4);
+    }
+}
+
+@keyframes buttonFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-5px) scale(1.02);
+    }
+}
+
+@keyframes rotateGloryBtn {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes shimmerBtn {
+    0%, 100% {
+        left: -100%;
+    }
+    50% {
+        left: 100%;
+    }
+}
+
+.read-messages-btn:hover {
+    transform: translateY(-8px) scale(1.08);
+    box-shadow: 
+        0 15px 40px rgba(255, 23, 68, 0.6),
+        0 0 80px rgba(245, 0, 87, 0.6),
+        inset 0 2px 20px rgba(255, 255, 255, 0.5);
+}
+
+.read-messages-btn:active {
+    transform: translateY(-2px) scale(1.02);
+}
+
+.btn-text {
+    position: relative;
+    z-index: 2;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    letter-spacing: 0.5px;
+}
+
+.btn-heart {
+    margin-left: 10px;
+    display: inline-block;
+    animation: heartBeat 1.5s ease-in-out infinite;
+    font-size: 1.5rem;
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    10%, 30% {
+        transform: scale(1.2);
+    }
+    20%, 40% {
+        transform: scale(1);
+    }
+}
+
+.message-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 240, 245, 0.8));
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    margin: 20px 0;
+    border-radius: 20px;
+    box-shadow: 
+        0 8px 32px rgba(255, 105, 180, 0.3),
+        0 0 50px rgba(255, 182, 193, 0.4),
+        inset 0 0 20px rgba(255, 255, 255, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    transition: all 0.4s ease;
+    animation: fadeInUpGlory 1.2s ease forwards;
+    opacity: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.message-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 182, 193, 0.4) 0%, transparent 70%);
+    animation: rotateGlory 8s linear infinite;
+    pointer-events: none;
+}
+
+.message-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes rotateGlory {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes shimmer {
+    0%, 100% {
+        left: -100%;
+    }
+    50% {
+        left: 100%;
+    }
+}
+
+.message-card:nth-child(2) { animation-delay: 0.2s; }
+.message-card:nth-child(3) { animation-delay: 0.4s; }
+.message-card:nth-child(4) { animation-delay: 0.6s; }
+.message-card:nth-child(5) { animation-delay: 0.8s; }
+.message-card:nth-child(6) { animation-delay: 1s; }
+
+@keyframes fadeInUpGlory {
+    0% {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+        filter: blur(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+.message-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 
+        0 15px 50px rgba(255, 105, 180, 0.4),
+        0 0 80px rgba(255, 182, 193, 0.6),
+        inset 0 0 30px rgba(255, 255, 255, 0.7);
+}
+
+.love-quote {
+    font-size: 1.5rem;
+    font-style: italic;
+    background: linear-gradient(45deg, #d81b60, #f50057, #ff4081, #d81b60);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.8;
+    font-weight: 500;
+    animation: gradientText 4s ease infinite;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 0 20px rgba(216, 27, 96, 0.3);
+    filter: drop-shadow(0 2px 4px rgba(216, 27, 96, 0.2));
+}
+
+@keyframes gradientText {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.love-text {
+    font-size: 1.2rem;
+    background: linear-gradient(135deg, #880e4f, #c51162, #ad1457, #880e4f);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.8;
+    animation: gradientText 5s ease infinite;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 2px 3px rgba(136, 14, 79, 0.2));
+}
+
+/* Floating Images in Heart Shape */
+.floating-images {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.floating-image {
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #fff;
+    box-shadow: 0 6px 20px rgba(255, 105, 180, 0.5),
+                0 0 30px rgba(255, 105, 180, 0.3);
+    opacity: 0;
+    animation: floatUp 8s ease-in forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 0;
+        transform: translateY(100vh) scale(0.5) rotate(0deg);
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100px) scale(1) rotate(360deg);
+    }
+}
+
+/* Floating Emojis */
+.floating-emojis {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 11;
+}
+
+.floating-emoji {
+    position: absolute;
+    font-size: 3rem;
+    opacity: 0;
+    animation: floatUp 8s ease-in forwards;
+    filter: drop-shadow(0 4px 8px rgba(255, 105, 180, 0.4));
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .heart-container {
+        width: 300px;
+        height: 300px;
+    }
+
+    .heart-left,
+    .heart-right {
+        width: 150px;
+        height: 260px;
+    }
+
+    .primary-image-container img {
+        width: 320px;
+        height: 320px;
+    }
+
+    .main-title {
+        font-size: 2.5rem;
+    }
+
+    .read-messages-btn {
+        font-size: 1.1rem;
+        padding: 15px 35px;
+    }
+
+    .love-quote {
+        font-size: 1.2rem;
+    }
+
+    .love-text {
+        font-size: 1rem;
+    }
+
+    .message-card {
+        padding: 20px;
+        margin: 15px 0;
+    }
+
+    .floating-image {
+        width: 115px;
+        height: 115px;
+    }
+
+    .floating-emoji {
+        font-size: 2.5rem;
+    }
+
+    .bg-heart {
+        width: 200px;
+        height: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .heart-container {
+        width: 250px;
+        height: 250px;
+    }
+
+    .heart-left,
+    .heart-right {
+        width: 125px;
+        height: 220px;
+    }
+
+    .main-title {
+        font-size: 2rem;
+        margin-bottom: 25px;
+    }
+
+    .read-messages-btn {
+        font-size: 1rem;
+        padding: 12px 30px;
+    }
+
+    .btn-heart {
+        font-size: 1.2rem;
+    }
+
+    .love-quote {
+        font-size: 1rem;
+    }
+
+    .love-text {
+        font-size: 0.9rem;
+    }
+
+    .message-card {
+        padding: 15px;
+        margin: 10px 0;
+    }
+
+    .floating-image {
+        width: 90px;
+        height: 90px;
+    }
+
+    .floating-emoji {
+        font-size: 2rem;
+    }
+
+    .container {
+        padding: 10px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .heart-container {
+        width: 500px;
+        height: 500px;
+    }
+
+    .heart-left,
+    .heart-right {
+        width: 250px;
+        height: 430px;
+    }
+
+    .primary-image-container img {
+        width: 400px;
+        height: 400px;
+    }
+
+    .main-title {
+        font-size: 4rem;
+    }
+
+    .floating-image {
+        width: 190px;
+        height: 190px;
+    }
+
+    .floating-emoji {
+        font-size: 3.5rem;
+    }
+}
